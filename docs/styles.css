@@ -304,11 +304,11 @@ body {
 }
 
 .cycle-dot {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  background: rgba(217, 221, 255, 0.14);
-  border: 1.5px solid rgba(217, 221, 255, 0.38);
+  background: rgba(217, 221, 255, 0.16);
+  border: 1.5px solid rgba(217, 221, 255, 0.6);
   transition: all 0.2s;
 }
 
