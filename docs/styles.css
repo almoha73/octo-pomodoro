@@ -285,14 +285,16 @@ body {
 
 .time-digit {
   display: inline-block;
-  width: 0.64em;
+  width: 0.68em;
   text-align: center;
+  flex-shrink: 0;
 }
 
 .time-colon {
   display: inline-block;
   width: 0.30em;
   text-align: center;
+  flex-shrink: 0;
 }
 
 .cycle-dots {

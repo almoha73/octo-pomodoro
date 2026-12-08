@@ -1,9 +1,9 @@
-const CACHE_NAME = 'octo-pomodoro-v2';
+const CACHE_NAME = 'octo-pomodoro-v3';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=3',
+  './app.js?v=3',
   './manifest.webmanifest',
   './assets/mascot.png',
   './assets/poppins_regular.ttf',
@@ -32,8 +32,11 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  const isNav = event.request.mode === 'navigate' || event.request.url.endsWith('.webmanifest');
-  if (isNav) {
+  const isCode = event.request.mode === 'navigate'
+    || event.request.url.includes('.css')
+    || event.request.url.includes('.js')
+    || event.request.url.endsWith('.webmanifest');
+  if (isCode) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
