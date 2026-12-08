@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#100030">
+  <meta name="description" content="Octo Pomodoro — Minuteur Focus au design inspiré d'Octopus Energy">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Octo Pomodoro">
+  <title>Octo Pomodoro</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="header">
+      <div class="brand">
+        <img src="assets/mascot.png" alt="Octo Pomodoro">
+        <div class="brand-title">Octo<span>Pomodoro</span></div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnSound" aria-label="Son" title="Activer/couper le son">
+          <svg id="iconSoundOn" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btnStats" aria-label="Statistiques" title="Statistiques">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" aria-label="Réglages" title="Réglages">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mode selector -->
+    <nav class="mode-tabs" role="tablist" aria-label="Mode">
+      <button class="mode-tab active" data-mode="focus" role="tab">Focus</button>
+      <button class="mode-tab" data-mode="short" role="tab">Pause</button>
+      <button class="mode-tab" data-mode="long" role="tab">Longue</button>
+    </nav>
+
+    <!-- Task input -->
+    <div class="task-box">
+      <input type="text" id="taskInput" placeholder="Objectif de cette session (optionnel)…" maxlength="60" autocomplete="off">
+    </div>
+
+    <!-- Timer ring -->
+    <section class="timer-stage">
+      <div class="ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 260 260">
+          <defs>
+            <linearGradient id="focusGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF48D8"/>
+              <stop offset="100%" stop-color="#B945FF"/>
+            </linearGradient>
+            <linearGradient id="breakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#5CE1E6"/>
+              <stop offset="100%" stop-color="#B945FF"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-track" cx="130" cy="130" r="112"/>
+          <circle class="ring-progress" id="ringProgress" cx="130" cy="130" r="112"/>
+        </svg>
+        <div class="ring-center">
+          <div class="phase-label" id="phaseLabel">SESSION FOCUS</div>
+          <div class="time-text" id="timeText">25:00</div>
+          <div class="cycle-dots" id="cycleDots" aria-label="Cycles"></div>
+        </div>
+      </div>
+
+      <div class="quick-adjust">
+        <button class="chip-btn" id="btnMinus1">−1 min</button>
+        <button class="chip-btn" id="btnPlus1">+1 min</button>
+        <button class="chip-btn" id="btnPlus5">+5 min</button>
+      </div>
+    </section>
+
+    <!-- Main controls -->
+    <section class="controls">
+      <button class="ctrl-secondary" id="btnReset" aria-label="Réinitialiser" title="Réinitialiser (R)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+      </button>
+
+      <button class="ctrl-primary" id="btnStartPause">
+        <span id="startPauseLabel">Démarrer</span>
+      </button>
+
+      <button class="ctrl-secondary" id="btnSkip" aria-label="Passer" title="Phase suivante (S)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 4 15 12 5 20 5 4"/>
+          <line x1="19" y1="5" x2="19" y2="19"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- Footer summary -->
+    <footer class="today-bar">
+      <div class="today-stat">
+        <span class="today-val" id="todayCount">0</span>
+        <span class="today-lbl">sessions aujourd'hui</span>
+      </div>
+      <div class="today-sep"></div>
+      <div class="today-stat">
+        <span class="today-val" id="todayMinutes">0 min</span>
+        <span class="today-lbl">de focus</span>
+      </div>
+      <button class="install-pill hidden" id="btnInstall">Installer</button>
+    </footer>
+  </main>
+
+  <!-- Settings Modal -->
+  <div class="backdrop" id="settingsOverlay">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <h2>Réglages</h2>
+        <button class="icon-btn" id="btnSettingsClose" aria-label="Fermer">✕</button>
+      </div>
+      <div class="settings-body">
+        <div class="setting-row">
+          <label for="inFocus">Focus (min)</label>
+          <input type="number" id="inFocus" min="1" max="120" value="25">
+        </div>
+        <div class="setting-row">
+          <label for="inShort">Pause courte (min)</label>
+          <input type="number" id="inShort" min="1" max="60" value="5">
+        </div>
+        <div class="setting-row">
+          <label for="inLong">Pause longue (min)</label>
+          <input type="number" id="inLong" min="1" max="90" value="15">
+        </div>
+        <div class="setting-row">
+          <label for="inCycles">Cycles avant pause longue</label>
+          <input type="number" id="inCycles" min="2" max="8" value="4">
+        </div>
+        <div class="setting-row">
+          <label for="inAutoBreak">Enchaîner les pauses auto</label>
+          <input type="checkbox" id="inAutoBreak" class="switch">
+        </div>
+        <div class="setting-row">
+          <label for="inAutoFocus">Enchaîner le focus auto</label>
+          <input type="checkbox" id="inAutoFocus" class="switch">
+        </div>
+        <div class="setting-row">
+          <label for="inNotif">Notifications navigateur</label>
+          <button class="chip-btn" id="btnNotifPerm">Activer</button>
+        </div>
+      </div>
+      <div class="dialog-buttons">
+        <button class="btn btn-secondary" id="btnTestSound">Tester le son</button>
+        <button class="btn btn-primary" id="btnSettingsSave">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Modal -->
+  <div class="backdrop sheet-backdrop" id="statsOverlay">
+    <div class="sheet-card">
+      <div class="dialog-header">
+        <h2>Statistiques & historique</h2>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="text-btn" id="btnClearStats">Effacer</button>
+          <button class="icon-btn" id="btnStatsClose" aria-label="Fermer">✕</button>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="statTodayCount">0</div>
+          <div class="stat-lbl">Aujourd'hui</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statTotalCount">0</div>
+          <div class="stat-lbl">Total sessions</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statTotalHours">0h 00m</div>
+          <div class="stat-lbl">Temps cumulé</div>
+        </div>
+      </div>
+      <div class="session-list" id="sessionList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

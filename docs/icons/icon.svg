@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+  <rect width="108" height="108" fill="#100030"/>
+  <!-- Top stopwatch crown -->
+  <rect x="43" y="15" width="22" height="6.5" rx="3.25" fill="#FF9BDD"/>
+  <rect x="51" y="20.5" width="6" height="7" rx="2" fill="#B945FF"/>
+  <!-- Outer dial -->
+  <circle cx="54" cy="59" r="32" fill="#211052"/>
+  <!-- Track ring -->
+  <circle cx="54" cy="59" r="24.5" fill="none" stroke="#341B6B" stroke-width="6.5"/>
+  <!-- Progress arc (270 deg clockwise from 12 o'clock to 9 o'clock) -->
+  <path d="M 54 34.5 A 24.5 24.5 0 1 1 29.5 59" fill="none" stroke="#FF48D8" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- Clock hands -->
+  <path d="M54 45 L54 59 L64 65" fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="54" cy="59" r="3.6" fill="#FF48D8"/>
+</svg>
