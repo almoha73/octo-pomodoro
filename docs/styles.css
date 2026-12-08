@@ -304,20 +304,23 @@ body {
 }
 
 .cycle-dot {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: #341b6b;
+  background: rgba(217, 221, 255, 0.14);
+  border: 1.5px solid rgba(217, 221, 255, 0.38);
   transition: all 0.2s;
 }
 
 .cycle-dot.done {
   background: var(--pink);
+  border-color: var(--pink);
   box-shadow: 0 0 8px rgba(255, 72, 216, 0.7);
 }
 
 .cycle-dot.current {
   background: var(--lavender);
+  border-color: var(--lavender);
   transform: scale(1.15);
 }
 
