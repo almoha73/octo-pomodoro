@@ -466,11 +466,46 @@
     btnInstall.classList.add('hidden');
   });
 
+  // Auto-update PWA cleanly
+  let swReg = null;
+  let reloading = false;
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => {
+          swReg = reg;
+          reg.update().catch(() => {});
+        })
+        .catch(() => {});
+    });
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloading) return;
+      if (state.running) {
+        showToast('Mise à jour prête (rechargez à la pause)');
+        return;
+      }
+      reloading = true;
+      window.location.reload();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && swReg) swReg.update().catch(() => {});
     });
   }
+
+  $('btnForceUpdate').addEventListener('click', async () => {
+    showToast('Mise à jour en cours…');
+    try {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      if (swReg) await swReg.update();
+    } catch (_) {}
+    window.location.reload();
+  });
 
   load();
   render();

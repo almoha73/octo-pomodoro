@@ -1,9 +1,9 @@
-const CACHE_NAME = 'octo-pomodoro-v5';
+const CACHE_NAME = 'octo-pomodoro-v6';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=5',
-  './app.js?v=4',
+  './styles.css',
+  './app.js',
   './manifest.webmanifest',
   './assets/mascot.png',
   './assets/poppins_regular.ttf',
@@ -32,22 +32,28 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
   const isCode = event.request.mode === 'navigate'
-    || event.request.url.includes('.css')
-    || event.request.url.includes('.js')
-    || event.request.url.endsWith('.webmanifest');
+    || url.pathname.endsWith('.html')
+    || url.pathname.endsWith('.css')
+    || url.pathname.endsWith('.js')
+    || url.pathname.endsWith('.webmanifest');
+
   if (isCode) {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: 'no-cache' })
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
+          }
           return res;
         })
         .catch(() => caches.match(event.request))
     );
     return;
   }
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;

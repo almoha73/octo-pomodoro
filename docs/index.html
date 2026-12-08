@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="app" id="app">
@@ -169,6 +169,10 @@
           <label for="inNotif">Notifications navigateur</label>
           <button class="chip-btn" id="btnNotifPerm">Activer</button>
         </div>
+        <div class="setting-row">
+          <label>Version 1.1</label>
+          <button class="chip-btn" id="btnForceUpdate">Mettre à jour</button>
+        </div>
       </div>
       <div class="dialog-buttons">
         <button class="btn btn-secondary" id="btnTestSound">Tester le son</button>
@@ -207,6 +211,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js"></script>
 </body>
 </html>
