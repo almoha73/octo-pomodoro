@@ -278,7 +278,21 @@ body {
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.time-digit {
+  display: inline-block;
+  width: 0.64em;
+  text-align: center;
+}
+
+.time-colon {
+  display: inline-block;
+  width: 0.30em;
+  text-align: center;
 }
 
 .cycle-dots {

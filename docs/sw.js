@@ -1,4 +1,4 @@
-const CACHE_NAME = 'octo-pomodoro-v1';
+const CACHE_NAME = 'octo-pomodoro-v2';
 const ASSETS = [
   './',
   './index.html',

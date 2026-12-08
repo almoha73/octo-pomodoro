@@ -151,7 +151,9 @@
       state.mode === 'short' ? 'PAUSE COURTE' : 'PAUSE LONGUE';
 
     const formatted = formatTime(state.remainingSec);
-    timeText.textContent = formatted;
+    timeText.innerHTML = [...formatted]
+      .map((ch) => ch === ':' ? '<span class="time-colon">:</span>' : `<span class="time-digit">${ch}</span>`)
+      .join('');
     document.title = state.running ? `${formatted} · Octo Pomodoro` : 'Octo Pomodoro';
 
     const ratio = state.totalSec > 0 ? (state.remainingSec / state.totalSec) : 0;
