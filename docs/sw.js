@@ -1,9 +1,9 @@
-const CACHE_NAME = 'octo-pomodoro-v3';
+const CACHE_NAME = 'octo-pomodoro-v4';
 const ASSETS = [
   './',
   './index.html',
   './styles.css?v=3',
-  './app.js?v=3',
+  './app.js?v=4',
   './manifest.webmanifest',
   './assets/mascot.png',
   './assets/poppins_regular.ttf',

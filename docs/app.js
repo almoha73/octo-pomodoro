@@ -205,8 +205,17 @@
     todayMinutesEl.textContent = `${todayMin} min`;
   }
 
+  function unlockAudio() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (_) {}
+  }
+
   function startTimer() {
     if (state.running) return;
+    unlockAudio();
     if (state.remainingSec <= 0) {
       state.remainingSec = state.totalSec;
     }
@@ -219,7 +228,9 @@
 
   function pauseTimer() {
     if (!state.running) return;
-    onTick();
+    if (state.endTimeMs !== null) {
+      state.remainingSec = Math.max(0, (state.endTimeMs - Date.now()) / 1000);
+    }
     state.running = false;
     state.endTimeMs = null;
     clearInterval(tickInterval);
