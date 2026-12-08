@@ -12,6 +12,7 @@
       cyclesPerLong: 4,
       autoBreak: false,
       autoFocus: false,
+      wakeLock: true,
       sound: true
     },
     mode: 'focus', // 'focus' | 'short' | 'long'
@@ -26,6 +27,26 @@
   let tickInterval = null;
   let deferredPrompt = null;
   let audioCtx = null;
+  let wakeLockSentinel = null;
+
+  async function acquireWakeLock() {
+    if (!state.settings.wakeLock || !state.running || !('wakeLock' in navigator)) return;
+    try {
+      if (!wakeLockSentinel) {
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+        wakeLockSentinel.addEventListener('release', () => {
+          wakeLockSentinel = null;
+        });
+      }
+    } catch (_) {}
+  }
+
+  function releaseWakeLock() {
+    if (wakeLockSentinel) {
+      wakeLockSentinel.release().catch(() => {});
+      wakeLockSentinel = null;
+    }
+  }
 
   const $ = (id) => document.getElementById(id);
   const appEl = $('app');
@@ -192,6 +213,7 @@
     state.running = true;
     state.endTimeMs = Date.now() + state.remainingSec * 1000;
     tickInterval = setInterval(onTick, 250);
+    acquireWakeLock();
     render();
   }
 
@@ -202,6 +224,7 @@
     state.endTimeMs = null;
     clearInterval(tickInterval);
     tickInterval = null;
+    releaseWakeLock();
     render();
   }
 
@@ -338,6 +361,7 @@
     $('inCycles').value = state.settings.cyclesPerLong;
     $('inAutoBreak').checked = state.settings.autoBreak;
     $('inAutoFocus').checked = state.settings.autoFocus;
+    $('inWakeLock').checked = state.settings.wakeLock;
     const perm = ('Notification' in window) ? Notification.permission : 'denied';
     $('btnNotifPerm').textContent = perm === 'granted' ? 'Activées ✓' : 'Activer';
     settingsOverlay.classList.add('open');
@@ -364,6 +388,9 @@
     state.settings.cyclesPerLong = Math.max(2, Math.min(8, parseInt($('inCycles').value, 10) || 4));
     state.settings.autoBreak = $('inAutoBreak').checked;
     state.settings.autoFocus = $('inAutoFocus').checked;
+    state.settings.wakeLock = $('inWakeLock').checked;
+    if (state.settings.wakeLock && state.running) acquireWakeLock();
+    else releaseWakeLock();
     save();
     if (!state.running) {
       state.totalSec = durationForMode(state.mode);
@@ -408,7 +435,10 @@
 
   // Keep accurate when returning from background tab
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && state.running) onTick();
+    if (!document.hidden && state.running) {
+      onTick();
+      acquireWakeLock();
+    }
   });
 
   // Install prompt
